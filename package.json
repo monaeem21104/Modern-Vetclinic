@@ -1,0 +1,28 @@
+{
+  "name": "veterinary-clinic",
+  "version": "2.0.0",
+  "description": "موقع العيادة البيطرية المحسن - تصميم حديث ومتجاوب",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "live-server --port=8000",
+    "build": "echo 'بناء الموقع مكتمل'"
+  },
+  "keywords": [
+    "veterinary",
+    "clinic",
+    "arabic",
+    "responsive",
+    "modern"
+  ],
+  "author": "Mohammed Naeem",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohammednaeem/veterinary-clinic.git"
+  },
+  "homepage": "https://veterinary-clinic.com"
+}

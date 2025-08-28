@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>الفحص الطبي الشامل - العيادة البيطرية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- شريط التنقل -->
+    <nav class="bg-green-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-paw text-green-700 text-2xl"></i>
+                </div>
+                <a href="index.html" class="text-2xl font-bold hover:text-yellow-300 transition duration-300">العيادة البيطرية</a>
+            </div>
+            <div class="hidden md:flex space-x-6 space-x-reverse">
+                <a href="index.html#الرئيسية" class="hover:text-yellow-300 transition duration-300">الرئيسية</a>
+                <a href="index.html#الخدمات" class="hover:text-yellow-300 transition duration-300">الخدمات</a>
+                <a href="index.html#المعلومات" class="hover:text-yellow-300 transition duration-300">معلومات بيطرية</a>
+                <a href="index.html#تواصل" class="hover:text-yellow-300 transition duration-300">تواصل معنا</a>
+            </div>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <button id="lang-toggle" class="bg-yellow-400 text-green-900 font-bold px-3 py-1 rounded-full">EN</button>
+                <a href="index.html#تواصل" class="bg-yellow-400 hover:bg-yellow-500 text-green-900 font-bold px-4 py-2 rounded-lg transition duration-300">
+                    احجز الآن
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- محتوى الصفحة -->
+    <main class="py-16">
+        <div class="container mx-auto px-4">
+            <!-- عنوان الصفحة -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-green-800 mb-4" data-key="service1Title">الفحص الطبي الشامل</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-key="service1Desc">فحص دقيق شامل لتشخيص الحالة الصحية للحيوان وتحديد العلاج المناسب</p>
+            </div>
+
+            <!-- تفاصيل الخدمة -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                <div class="animate__animated animate__fadeInLeft">
+                    <img src="https://img.freepik.com/free-photo/veterinarian-taking-care-dog_23-2149099110.jpg" 
+                         alt="فحص طبي شامل" 
+                         class="w-full rounded-xl shadow-2xl">
+                </div>
+                <div class="animate__animated animate__fadeInRight">
+                    <h2 class="text-3xl font-bold text-green-800 mb-6">ما يتضمنه الفحص الطبي الشامل</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h3 class="font-bold text-gray-800">فحص بدني شامل</h3>
+                                <p class="text-gray-600">فحص شامل للجسم والجلد والأذنين والعينين</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h3 class="font-bold text-gray-800">فحص القلب والرئتين</h3>
+                                <p class="text-gray-600">استماع دقيق لضربات القلب والتنفس</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h3 class="font-bold text-gray-800">فحص الأسنان واللثة</h3>
+                                <p class="text-gray-600">تقييم صحة الفم والأسنان</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 text-xl mt-1 mr-3"></i>
+                            <div>
+                                <h3 class="font-bold text-gray-800">فحص العظام والمفاصل</h3>
+                                <p class="text-gray-600">تقييم الحركة والمرونة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- معلومات إضافية -->
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-16">
+                <h2 class="text-2xl font-bold text-green-800 mb-6 text-center">معلومات مهمة</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-clock text-green-600 text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-2">مدة الفحص</h3>
+                        <p class="text-gray-600">30-45 دقيقة</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-calendar text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-2">تكرار الفحص</h3>
+                        <p class="text-gray-600">سنوياً أو حسب الحاجة</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-yellow-600 text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-2">الضمان</h3>
+                        <p class="text-gray-600">فحص شامل ومفصل</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر الحجز -->
+            <div class="text-center">
+                <a href="index.html#تواصل" 
+                   class="inline-flex items-center bg-yellow-400 hover:bg-yellow-500 text-green-900 font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                    <i class="fas fa-calendar-check text-xl mr-3"></i>
+                    احجز فحص طبي شامل
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="bg-gradient-to-br from-green-900 via-green-800 to-green-900 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-paw text-green-900"></i>
+                </div>
+                <span class="text-xl font-bold">العيادة البيطرية</span>
+            </div>
+            <p class="text-sm text-gray-300 mb-4">رعاية طبية متكاملة لحيواناتك الأليفة</p>
+            <div class="border-t border-green-800 pt-4">
+                <p class="text-gray-400">Designed by Mohammed Naeem</p>
+                <p class="text-xs text-gray-500 mt-2">© 2025 جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <a href="#" class="fixed bottom-6 left-6 w-12 h-12 bg-green-700 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

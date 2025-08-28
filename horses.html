@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رعاية الخيول | العيادة البيطرية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+        body { font-family: 'Tajawal', sans-serif; }
+        .horse-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.05);} 100%{transform:scale(1);} }
+        .bounce-animation { animation: bounce 3s infinite; }
+        @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);} }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0px);} 50%{transform:translateY(-20px);} }
+        .slide-in-left { animation: slideInLeft 0.8s ease-out; }
+        @keyframes slideInLeft { from{transform:translateX(-100px);opacity:0;} to{transform:translateX(0);opacity:1;} }
+        .slide-in-right { animation: slideInRight 0.8s ease-out; }
+        @keyframes slideInRight { from{transform:translateX(100px);opacity:0;} to{transform:translateX(0);opacity:1;} }
+        .gallop-animation { animation: gallop 2s ease-in-out infinite; }
+        @keyframes gallop { 0%,100%{transform:translateX(0) rotate(0deg);} 25%{transform:translateX(10px) rotate(2deg);} 75%{transform:translateX(-10px) rotate(-2deg);} }
+        
+        body.dark { background: #18181b !important; color: #f3f4f6 !important; }
+        body.dark .bg-white, body.dark .bg-gray-50, body.dark .bg-gray-100 { background: #23272f !important; color: #f3f4f6 !important; }
+        body.dark .text-green-800, body.dark .text-gray-600, body.dark .text-gray-800 { color: #a7ffeb !important; }
+        body.dark .bg-green-700, body.dark .bg-green-800, body.dark .bg-green-900 { background: #064e3b !important; }
+        body.dark .bg-yellow-400, body.dark .bg-yellow-300 { background: #facc15 !important; color: #23272f !important; }
+        body.dark input, body.dark textarea { background: #23272f !important; color: #f3f4f6 !important; border-color: #333 !important; }
+        
+        /* تحسينات للموبايل */
+        @media (max-width: 768px) {
+            .mobile-stack { flex-direction: column; }
+            .mobile-full { width: 100% !important; }
+            .mobile-text-center { text-align: center; }
+            .mobile-p-4 { padding: 1rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- شريط التنقل -->
+    <nav class="bg-green-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <a href="index.html" class="flex items-center space-x-2 space-x-reverse hover:text-yellow-300 transition duration-300">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-paw text-green-700 text-2xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold animate__animated animate__fadeInRight">العيادة البيطرية</h1>
+                </a>
+            </div>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <button id="lang-toggle" class="bg-yellow-400 text-green-900 font-bold px-3 py-1 rounded-full focus:outline-none transition duration-300">EN</button>
+                <button id="theme-toggle" class="bg-gray-200 text-gray-800 font-bold px-3 py-1 rounded-full ml-2 focus:outline-none transition duration-300">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيدر الرئيسي -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-amber-600 via-amber-500 to-amber-700 text-white py-20">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20">
+            <div class="absolute top-20 left-20 w-32 h-32 rounded-full bg-yellow-300 float-animation"></div>
+            <div class="absolute bottom-10 right-1/4 w-24 h-24 rounded-full bg-yellow-300 float-animation" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/3 right-20 w-16 h-16 rounded-full bg-yellow-300 float-animation" style="animation-delay: 2s;"></div>
+        </div>
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 slide-in-left">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6" id="horses-title">رعاية الخيول</h2>
+                <p class="text-xl mb-8 leading-relaxed" id="horses-desc">رعاية متخصصة للخيول - من التغذية السليمة إلى الرعاية الصحية الشاملة. نضمن لخيلك حياة صحية وسعيدة</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#رعاية" class="bg-yellow-400 hover:bg-yellow-500 text-amber-900 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-heart mr-2"></i>رعاية الخيول
+                    </a>
+                    <a href="#تغذية" class="border-2 border-white hover:bg-white hover:text-amber-700 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-apple-alt mr-2"></i>التغذية السليمة
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center slide-in-right">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="خيول" class="w-full max-w-md rounded-2xl shadow-2xl">
+                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center gallop-animation">
+                        <i class="fas fa-horse text-amber-700 text-3xl"></i>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-20 h-20 bg-amber-400 rounded-full flex items-center justify-center pulse-animation">
+                        <i class="fas fa-star text-white text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم رعاية الخيول -->
+    <section id="رعاية" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-amber-800 mb-4 slide-in-left" id="care-title">رعاية الخيول الأساسية</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto slide-in-right" id="care-subtitle">أساسيات رعاية الخيول لضمان صحتها وسعادتها</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- المأوى -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-home text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-blue-800 mb-4 text-center">المأوى المناسب</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>إسطبل جيد التهوية مع إضاءة مناسبة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>أرضية جافة ونظيفة مع فرش مناسب</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>مساحة كافية للحركة والراحة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>حماية من الطقس السيء والرياح</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- النظافة -->
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-broom text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-green-800 mb-4 text-center">النظافة اليومية</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>تنظيف الجسم بالفرشاة يومياً</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>تنظيف الحوافر وإزالة الأوساخ</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>تنظيف الذيل واللبد بانتظام</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>فحص الجلد للجروح أو الطفيليات</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- التمارين -->
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-running text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-purple-800 mb-4 text-center">التمارين والحركة</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>تمارين يومية لمدة 1-2 ساعة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>ركوب تدريجي مع فترات راحة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>تمارين متنوعة لبناء العضلات</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>مراقبة مستوى التعب والإرهاق</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التغذية -->
+    <section id="تغذية" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-amber-800 mb-4" id="nutrition-title">التغذية السليمة للخيول</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">أساس صحة الخيل يبدأ من التغذية المتوازنة والمياه النظيفة</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- الأعلاف الأساسية -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-amber-800 mb-6 flex items-center">
+                        <i class="fas fa-seedling text-amber-600 mr-3"></i>
+                        الأعلاف الأساسية
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="border-r-4 border-green-500 pr-4">
+                            <h5 class="font-bold text-green-700 mb-2">القش (Hay)</h5>
+                            <p class="text-gray-600 mb-2">المصدر الرئيسي للألياف - 1-2% من وزن الجسم يومياً</p>
+                            <p class="text-sm text-amber-600"><strong>النوع:</strong> قش عالي الجودة وخالي من العفن</p>
+                        </div>
+                        <div class="border-r-4 border-yellow-500 pr-4">
+                            <h5 class="font-bold text-yellow-700 mb-2">الحبوب (Grains)</h5>
+                            <p class="text-gray-600 mb-2">مصدر للطاقة - 0.5-1% من وزن الجسم يومياً</p>
+                            <p class="text-sm text-amber-600"><strong>الأنواع:</strong> شوفان، شعير، ذرة</p>
+                        </div>
+                        <div class="border-r-4 border-blue-500 pr-4">
+                            <h5 class="font-bold text-blue-700 mb-2">المكملات الغذائية</h5>
+                            <p class="text-gray-600 mb-2">فيتامينات ومعادن ضرورية للصحة</p>
+                            <p class="text-sm text-amber-600"><strong>تشمل:</strong> فيتامين E، سيلينيوم، أوميغا 3</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المياه والرعاية -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-amber-800 mb-6 flex items-center">
+                        <i class="fas fa-tint text-amber-600 mr-3"></i>
+                        المياه والرعاية
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="border-r-4 border-blue-500 pr-4">
+                            <h5 class="font-bold text-blue-700 mb-2">المياه النظيفة</h5>
+                            <p class="text-gray-600 mb-2">20-50 لتر يومياً حسب النشاط والطقس</p>
+                            <p class="text-sm text-amber-600"><strong>المصدر:</strong> مياه عذبة ونظيفة دائماً</p>
+                        </div>
+                        <div class="border-r-4 border-green-500 pr-4">
+                            <h5 class="font-bold text-green-700 mb-2">جدول التغذية</h5>
+                            <p class="text-gray-600 mb-2">تغذية منتظمة 2-3 مرات يومياً</p>
+                            <p class="text-sm text-amber-600"><strong>التوقيت:</strong> صباحاً، ظهراً، مساءً</p>
+                        </div>
+                        <div class="border-r-4 border-purple-500 pr-4">
+                            <h5 class="font-bold text-purple-700 mb-2">مراقبة الوزن</h5>
+                            <p class="text-gray-600 mb-2">فحص دوري للوزن والحالة البدنية</p>
+                            <p class="text-sm text-amber-600"><strong>المؤشرات:</strong> الضلوع، العمود الفقري، الوركين</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأمراض الشائعة -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-amber-800 mb-4">الأمراض الشائعة في الخيول</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">تعرف على أهم الأمراض وكيفية الوقاية منها</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6">
+                    <h4 class="text-xl font-bold text-red-800 mb-4 flex items-center">
+                        <i class="fas fa-exclamation-triangle text-red-600 mr-3"></i>
+                        أمراض الجهاز الهضمي
+                    </h4>
+                    <div class="space-y-3 text-gray-700">
+                        <div class="border-r-4 border-red-500 pr-3">
+                            <h5 class="font-bold text-red-700">المغص (Colic)</h5>
+                            <p class="text-sm">ألم في البطن - يتطلب تدخل طبي فوري</p>
+                        </div>
+                        <div class="border-r-4 border-orange-500 pr-3">
+                            <h5 class="font-bold text-orange-700">قرحة المعدة</h5>
+                            <p class="text-sm">تقرحات في بطانة المعدة - علاج طويل المدى</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6">
+                    <h4 class="text-xl font-bold text-blue-800 mb-4 flex items-center">
+                        <i class="fas fa-lungs text-blue-600 mr-3"></i>
+                        أمراض الجهاز التنفسي
+                    </h4>
+                    <div class="space-y-3 text-gray-700">
+                        <div class="border-r-4 border-blue-500 pr-3">
+                            <h5 class="font-bold text-blue-700">الربو (Heaves)</h5>
+                            <p class="text-sm">مشاكل في التنفس - تجنب الغبار والرطوبة</p>
+                        </div>
+                        <div class="border-r-4 border-green-500 pr-3">
+                            <h5 class="font-bold text-green-700">التهابات الجهاز التنفسي</h5>
+                            <p class="text-sm">عدوى بكتيرية أو فيروسية - علاج بالمضادات</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم العودة للرئيسية -->
+    <section class="py-16 bg-gradient-to-r from-amber-600 to-amber-700 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl md:text-4xl font-bold mb-6">هل تريد استشارة بيطرية لخيلك؟</h3>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">فريقنا الطبي المتخصص في الخيول جاهز لرعاية خيلك بأفضل الخدمات البيطرية</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#تواصل" class="bg-yellow-400 hover:bg-yellow-500 text-amber-900 font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-calendar-check mr-2"></i>احجز موعد الآن
+                </a>
+                <a href="index.html" class="border-2 border-white hover:bg-white hover:text-amber-700 font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-home mr-2"></i>العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-green-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-paw text-green-900"></i>
+                </div>
+                <span class="text-xl font-bold">العيادة البيطرية</span>
+            </div>
+            <p class="text-sm text-gray-300 mb-4">رعاية طبية متكاملة لحيواناتك الأليفة</p>
+            <div class="border-t border-green-800 pt-4">
+                <p class="text-gray-400">Designed by Mohammed Naeem</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // دعم اللغتين
+    const translations = {
+        ar: {
+            horsesTitle: 'رعاية الخيول',
+            horsesDesc: 'رعاية متخصصة للخيول - من التغذية السليمة إلى الرعاية الصحية الشاملة. نضمن لخيلك حياة صحية وسعيدة',
+            careTitle: 'رعاية الخيول الأساسية',
+            careSubtitle: 'أساسيات رعاية الخيول لضمان صحتها وسعادتها',
+            nutritionTitle: 'التغذية السليمة للخيول'
+        },
+        en: {
+            horsesTitle: 'Horse Care',
+            horsesDesc: 'Specialized horse care - from proper nutrition to comprehensive health care. We ensure your horse has a healthy and happy life',
+            careTitle: 'Basic Horse Care',
+            careSubtitle: 'Fundamentals of horse care to ensure their health and happiness',
+            nutritionTitle: 'Proper Horse Nutrition'
+        }
+    };
+    
+    let currentLang = 'ar';
+    
+    document.getElementById('lang-toggle').onclick = function() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        this.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+        document.documentElement.lang = currentLang;
+        document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        
+        // تطبيق الترجمات
+        document.getElementById('horses-title').textContent = translations[currentLang].horsesTitle;
+        document.getElementById('horses-desc').textContent = translations[currentLang].horsesDesc;
+        document.getElementById('care-title').textContent = translations[currentLang].careTitle;
+        document.getElementById('care-subtitle').textContent = translations[currentLang].careSubtitle;
+        document.getElementById('nutrition-title').textContent = translations[currentLang].nutritionTitle;
+    };
+    
+    // الوضع الليلي والفاتح
+    const themeToggle = document.getElementById('theme-toggle');
+    function setTheme(mode) {
+        if (mode === 'dark') {
+            document.body.classList.add('dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.body.classList.remove('dark');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            localStorage.setItem('theme', 'light');
+        }
+    }
+    
+    themeToggle.onclick = function() {
+        setTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+    };
+    
+    if (localStorage.getItem('theme') === 'dark') setTheme('dark');
+    
+    // أنيميشن عند التمرير
+    document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر للأنيميشن
+        document.querySelectorAll('.slide-in-left, .slide-in-right').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+    });
+    </script>
+</body>
+</html>
+
+
+

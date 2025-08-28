@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التطعيمات والوقاية | العيادة البيطرية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+        body { font-family: 'Tajawal', sans-serif; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.05);} 100%{transform:scale(1);} }
+        .bounce-animation { animation: bounce 3s infinite; }
+        @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);} }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0px);} 50%{transform:translateY(-20px);} }
+        .slide-in-left { animation: slideInLeft 0.8s ease-out; }
+        @keyframes slideInLeft { from{transform:translateX(-100px);opacity:0;} to{transform:translateX(0);opacity:1;} }
+        .slide-in-right { animation: slideInRight 0.8s ease-out; }
+        @keyframes slideInRight { from{transform:translateX(100px);opacity:0;} to{transform:translateX(0);opacity:1;} }
+        .syringe-animation { animation: syringe 2s ease-in-out infinite; }
+        @keyframes syringe { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-10px) scale(1.1);} }
+        
+        body.dark { background: #18181b !important; color: #f3f4f6 !important; }
+        body.dark .bg-white, body.dark .bg-gray-50, body.dark .bg-gray-100 { background: #23272f !important; color: #f3f4f6 !important; }
+        body.dark .text-green-800, body.dark .text-gray-600, body.dark .text-gray-800 { color: #a7ffeb !important; }
+        body.dark .bg-green-700, body.dark .bg-green-800, body.dark .bg-green-900 { background: #064e3b !important; }
+        body.dark .bg-yellow-400, body.dark .bg-yellow-300 { background: #facc15 !important; color: #23272f !important; }
+        body.dark input, body.dark textarea { background: #23272f !important; color: #f3f4f6 !important; border-color: #333 !important; }
+        
+        /* تحسينات للموبايل */
+        @media (max-width: 768px) {
+            .mobile-stack { flex-direction: column; }
+            .mobile-full { width: 100% !important; }
+            .mobile-text-center { text-align: center; }
+            .mobile-p-4 { padding: 1rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- شريط التنقل -->
+    <nav class="bg-green-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <a href="index.html" class="flex items-center space-x-2 space-x-reverse hover:text-yellow-300 transition duration-300">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-paw text-green-700 text-2xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold animate__animated animate__fadeInRight">العيادة البيطرية</h1>
+                </a>
+            </div>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <button id="lang-toggle" class="bg-yellow-400 text-green-900 font-bold px-3 py-1 rounded-full focus:outline-none transition duration-300">EN</button>
+                <button id="theme-toggle" class="bg-gray-200 text-gray-800 font-bold px-3 py-1 rounded-full ml-2 focus:outline-none transition duration-300">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيدر الرئيسي -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-500 to-blue-700 text-white py-20">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20">
+            <div class="absolute top-20 left-20 w-32 h-32 rounded-full bg-yellow-300 float-animation"></div>
+            <div class="absolute bottom-10 right-1/4 w-24 h-24 rounded-full bg-yellow-300 float-animation" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/3 right-20 w-16 h-16 rounded-full bg-yellow-300 float-animation" style="animation-delay: 2s;"></div>
+        </div>
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 slide-in-left">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6" id="service-title">التطعيمات والوقاية</h2>
+                <p class="text-xl mb-8 leading-relaxed" id="service-desc">حماية شاملة لحيوانك الأليف من الأمراض المعدية مع برامج تطعيم مخصصة ورعاية وقائية متقدمة</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#التطعيمات" class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-syringe mr-2"></i>برامج التطعيم
+                    </a>
+                    <a href="#الأسعار" class="border-2 border-white hover:bg-white hover:text-blue-700 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-tags mr-2"></i>الأسعار
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center slide-in-right">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="تطعيم بيطري" class="w-full max-w-md rounded-2xl shadow-2xl">
+                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center syringe-animation">
+                        <i class="fas fa-syringe text-blue-700 text-3xl"></i>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-20 h-20 bg-blue-400 rounded-full flex items-center justify-center pulse-animation">
+                        <i class="fas fa-star text-white text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم برامج التطعيم -->
+    <section id="التطعيمات" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4 slide-in-left" id="vaccinations-title">برامج التطعيم الشاملة</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto slide-in-right" id="vaccinations-subtitle">برامج تطعيم مخصصة لكل نوع من الحيوانات الأليفة</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- تطعيمات الكلاب -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-dog text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-blue-800 mb-4 text-center">تطعيمات الكلاب</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>تطعيم ضد السعار</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>تطعيم ضد البارفو</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>تطعيم ضد الديستمبر</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>تطعيم ضد الليبتوسبيرا</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- تطعيمات القطط -->
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-cat text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-purple-800 mb-4 text-center">تطعيمات القطط</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>تطعيم ضد السعار</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>تطعيم ضد الكاليسي</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>تطعيم ضد الهربس</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>تطعيم ضد اللوكيميا</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- تطعيمات أخرى -->
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-paw text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-green-800 mb-4 text-center">تطعيمات أخرى</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>تطعيمات الطيور</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>تطعيمات الأرانب</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>تطعيمات الخيول</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>تطعيمات الماشية</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الوقاية من الطفيليات -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">الوقاية من الطفيليات</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">حماية شاملة من الطفيليات الداخلية والخارجية</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- الطفيليات الخارجية -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-blue-800 mb-6 flex items-center">
+                        <i class="fas fa-bug text-blue-600 mr-3"></i>
+                        الطفيليات الخارجية
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="border-r-4 border-red-500 pr-4">
+                            <h5 class="font-bold text-red-700 mb-2">البراغيث</h5>
+                            <p class="text-gray-600 mb-2">مكافحة البراغيث والقراد</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> قطرات وطوق</p>
+                        </div>
+                        <div class="border-r-4 border-orange-500 pr-4">
+                            <h5 class="font-bold text-orange-700 mb-2">الجرب</h5>
+                            <p class="text-gray-600 mb-2">علاج الجرب والالتهابات الجلدية</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> مراهم وعلاجات</p>
+                        </div>
+                        <div class="border-r-4 border-yellow-500 pr-4">
+                            <h5 class="font-bold text-yellow-700 mb-2">القراد</h5>
+                            <p class="text-gray-600 mb-2">إزالة القراد بأمان</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> إزالة احترافية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الطفيليات الداخلية -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-blue-800 mb-6 flex items-center">
+                        <i class="fas fa-worm text-blue-600 mr-3"></i>
+                        الطفيليات الداخلية
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="border-r-4 border-green-500 pr-4">
+                            <h5 class="font-bold text-green-700 mb-2">الديدان المعوية</h5>
+                            <p class="text-gray-600 mb-2">علاج الديدان المستديرة والخطافية</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> أدوية طفيلية</p>
+                        </div>
+                        <div class="border-r-4 border-purple-500 pr-4">
+                            <h5 class="font-bold text-purple-700 mb-2">الديدان الشريطية</h5>
+                            <p class="text-gray-600 mb-2">علاج الديدان الشريطية</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> أدوية متخصصة</p>
+                        </div>
+                        <div class="border-r-4 border-blue-500 pr-4">
+                            <h5 class="font-bold text-blue-700 mb-2">الطفيليات الأخرى</h5>
+                            <p class="text-gray-600 mb-2">علاج الكوكسيديا والجيارديا</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> علاجات متقدمة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأسعار -->
+    <section id="الأسعار" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">أسعار التطعيمات والوقاية</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">أسعار مناسبة لجميع أنواع التطعيمات والعلاجات الوقائية</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <h4 class="text-2xl font-bold text-blue-800 mb-4">التطعيمات الأساسية</h4>
+                    <div class="text-4xl font-bold text-blue-600 mb-6">200 ج.م</div>
+                    <ul class="space-y-3 text-gray-700 mb-8">
+                        <li>تطعيم أساسي واحد</li>
+                        <li>فحص صحي</li>
+                       li>بطاقة تطعيم</li>
+                        <li>نصائح وقائية</li>
+                    </ul>
+                    <a href="index.html#تواصل" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 w-full block">احجز الآن</a>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2 border-4 border-green-300">
+                    <div class="bg-green-600 text-white text-sm font-bold py-2 px-4 rounded-full mb-4 inline-block">الأكثر طلباً</div>
+                    <h4 class="text-2xl font-bold text-green-800 mb-4">باقة التطعيمات الشاملة</h4>
+                    <div class="text-4xl font-bold text-green-600 mb-6">500 ج.م</div>
+                    <ul class="space-y-3 text-gray-700 mb-8">
+                        <li>جميع التطعيمات الأساسية</li>
+                        <li>مكافحة الطفيليات</li>
+                        <li>فحص شامل</li>
+                        <li>متابعة لمدة 3 أشهر</li>
+                        <li>استشارات مجانية</li>
+                    </ul>
+                    <a href="index.html#تواصل" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 w-full block">احجز الآن</a>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <h4 class="text-2xl font-bold text-purple-800 mb-4">الرعاية الوقائية</h4>
+                    <div class="text-4xl font-bold text-purple-600 mb-6">300 ج.م</div>
+                    <ul class="space-y-3 text-gray-700 mb-8">
+                        <li>مكافحة الطفيليات</li>
+                        <li>فحص صحي</li>
+                        <li>نصائح غذائية</li>
+                        <li>متابعة دورية</li>
+                    </ul>
+                    <a href="index.html#تواصل" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 w-full block">احجز الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم العودة للرئيسية -->
+    <section class="py-16 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl md:text-4xl font-bold mb-6">هل تريد حجز موعد للتطعيم؟</h3>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">فريقنا الطبي جاهز لحماية حيوانك الأليف من الأمراض المعدية</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#تواصل" class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-calendar-check mr-2"></i>احجز موعد الآن
+                </a>
+                <a href="index.html" class="border-2 border-white hover:bg-white hover:text-blue-700 font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-home mr-2"></i>العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-green-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-paw text-green-900"></i>
+                </div>
+                <span class="text-xl font-bold">العيادة البيطرية</span>
+            </div>
+            <p class="text-sm text-gray-300">رعاية طبية متكاملة لحيواناتك الأليفة</p>
+            <div class="mt-6">
+                <a href="index.html" class="text-yellow-400 hover:text-yellow-300 transition duration-300">
+                    <i class="fas fa-arrow-right mr-2"></i>العودة للصفحة الرئيسية
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // دعم اللغتين
+    const translations = {
+        ar: {
+            serviceTitle: 'التطعيمات والوقاية',
+            serviceDesc: 'حماية شاملة لحيوانك الأليف من الأمراض المعدية مع برامج تطعيم مخصصة ورعاية وقائية متقدمة',
+            vaccinationsTitle: 'برامج التطعيم الشاملة',
+            vaccinationsSubtitle: 'برامج تطعيم مخصصة لكل نوع من الحيوانات الأليفة'
+        },
+        en: {
+            serviceTitle: 'Vaccinations and Prevention',
+            serviceDesc: 'Comprehensive protection for your pet from infectious diseases with customized vaccination programs and advanced preventive care',
+            vaccinationsTitle: 'Comprehensive Vaccination Programs',
+            vaccinationsSubtitle: 'Customized vaccination programs for each type of pet'
+        }
+    };
+    
+    let currentLang = 'ar';
+    
+    document.getElementById('lang-toggle').onclick = function() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        this.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+        document.documentElement.lang = currentLang;
+        document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        
+        // تطبيق الترجمات
+        document.getElementById('service-title').textContent = translations[currentLang].serviceTitle;
+        document.getElementById('service-desc').textContent = translations[currentLang].serviceDesc;
+        document.getElementById('vaccinations-title').textContent = translations[currentLang].vaccinationsTitle;
+        document.getElementById('vaccinations-subtitle').textContent = translations[currentLang].vaccinationsSubtitle;
+    };
+    
+    // الوضع الليلي والفاتح
+    const themeToggle = document.getElementById('theme-toggle');
+    function setTheme(mode) {
+        if (mode === 'dark') {
+            document.body.classList.add('dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.body.classList.remove('dark');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            localStorage.setItem('theme', 'light');
+        }
+    }
+    
+    themeToggle.onclick = function() {
+        setTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+    };
+    
+    if (localStorage.getItem('theme') === 'dark') setTheme('dark');
+    
+    // أنيميشن عند التمرير
+    document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر للأنيميشن
+        document.querySelectorAll('.slide-in-left, .slide-in-right').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+    });
+    </script>
+</body>
+</html>
+

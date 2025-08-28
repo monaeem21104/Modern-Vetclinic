@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تربية الأسماك | العيادة البيطرية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+        body { font-family: 'Tajawal', sans-serif; }
+        .fish-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.05);} 100%{transform:scale(1);} }
+        .bounce-animation { animation: bounce 3s infinite; }
+        @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);} }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0px);} 50%{transform:translateY(-20px);} }
+        .slide-in-left { animation: slideInLeft 0.8s ease-out; }
+        @keyframes slideInLeft { from{transform:translateX(-100px);opacity:0;} to{transform:translateX(0);opacity:1;} }
+        .slide-in-right { animation: slideInRight 0.8s ease-out; }
+        @keyframes slideInRight { from{transform:translateX(100px);opacity:0;} to{transform:translateX(0);opacity:1;} }
+        .swim-animation { animation: swim 4s ease-in-out infinite; }
+        @keyframes swim { 0%,100%{transform:translateX(0) rotate(0deg);} 25%{transform:translateX(10px) rotate(5deg);} 75%{transform:translateX(-10px) rotate(-5deg);} }
+        
+        body.dark { background: #18181b !important; color: #f3f4f6 !important; }
+        body.dark .bg-white, body.dark .bg-gray-50, body.dark .bg-gray-100 { background: #23272f !important; color: #f3f4f6 !important; }
+        body.dark .text-green-800, body.dark .text-gray-600, body.dark .text-gray-800 { color: #a7ffeb !important; }
+        body.dark .bg-green-700, body.dark .bg-green-800, body.dark .bg-green-900 { background: #064e3b !important; }
+        body.dark .bg-yellow-400, body.dark .bg-yellow-300 { background: #facc15 !important; color: #23272f !important; }
+        body.dark input, body.dark textarea { background: #23272f !important; color: #f3f4f6 !important; border-color: #333 !important; }
+        
+        /* تحسينات للموبايل */
+        @media (max-width: 768px) {
+            .mobile-stack { flex-direction: column; }
+            .mobile-full { width: 100% !important; }
+            .mobile-text-center { text-align: center; }
+            .mobile-p-4 { padding: 1rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- شريط التنقل -->
+    <nav class="bg-green-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <a href="index.html" class="flex items-center space-x-2 space-x-reverse hover:text-yellow-300 transition duration-300">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-paw text-green-700 text-2xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold animate__animated animate__fadeInRight">العيادة البيطرية</h1>
+                </a>
+            </div>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <button id="lang-toggle" class="bg-yellow-400 text-green-900 font-bold px-3 py-1 rounded-full focus:outline-none transition duration-300">EN</button>
+                <button id="theme-toggle" class="bg-gray-200 text-gray-800 font-bold px-3 py-1 rounded-full ml-2 focus:outline-none transition duration-300">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيدر الرئيسي -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-500 to-blue-700 text-white py-20">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20">
+            <div class="absolute top-20 left-20 w-32 h-32 rounded-full bg-yellow-300 float-animation"></div>
+            <div class="absolute bottom-10 right-1/4 w-24 h-24 rounded-full bg-yellow-300 float-animation" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/3 right-20 w-16 h-16 rounded-full bg-yellow-300 float-animation" style="animation-delay: 2s;"></div>
+        </div>
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 slide-in-left">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6" id="fish-title">تربية الأسماك</h2>
+                <p class="text-xl mb-8 leading-relaxed" id="fish-desc">رعاية متخصصة للأسماك - من التربية السليمة إلى الوقاية من الأمراض. نضمن لأسماكك حياة صحية وسعيدة</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#تربية" class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-fish mr-2"></i>تربية الأسماك
+                    </a>
+                    <a href="#أمراض" class="border-2 border-white hover:bg-white hover:text-blue-700 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-stethoscope mr-2"></i>الأمراض والوقاية
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center slide-in-right">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="أسماك" class="w-full max-w-md rounded-2xl shadow-2xl">
+                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center swim-animation">
+                        <i class="fas fa-fish text-blue-700 text-3xl"></i>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-20 h-20 bg-blue-400 rounded-full flex items-center justify-center pulse-animation">
+                        <i class="fas fa-star text-white text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم تربية الأسماك -->
+    <section id="تربية" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4 slide-in-left" id="breeding-title">تربية الأسماك الأساسية</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto slide-in-right" id="breeding-subtitle">أساسيات تربية الأسماك لضمان صحتها وسعادتها</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- البيئة -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-water text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-blue-800 mb-4 text-center">البيئة المائية</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>مياه نظيفة وجيدة التهوية</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>درجة حرارة مناسبة (22-28°م)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>درجة حموضة متوازنة (6.5-7.5)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>نظام فلترة متقدم</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- التغذية -->
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-seedling text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-green-800 mb-4 text-center">التغذية السليمة</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>أعلاف عالية الجودة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>كميات مناسبة حسب العمر</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>تغذية 2-3 مرات يومياً</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>تنوع في أنواع الأعلاف</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- الرعاية -->
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-heart text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-purple-800 mb-4 text-center">الرعاية الصحية</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>مراقبة السلوك اليومي</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>فحص دوري للجسم</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>تنظيف الحوض بانتظام</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>علاج فوري للأمراض</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأمراض والوقاية -->
+    <section id="أمراض" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4" id="diseases-title">الأمراض الشائعة والوقاية</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">تعرف على أهم أمراض الأسماك وكيفية الوقاية منها</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- أمراض بكتيرية -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-blue-800 mb-6 flex items-center">
+                        <i class="fas fa-bacteria text-blue-600 mr-3"></i>
+                        الأمراض البكتيرية
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="border-r-4 border-red-500 pr-4">
+                            <h5 class="font-bold text-red-700 mb-2">تعفن الزعانف</h5>
+                            <p class="text-gray-600 mb-2">تآكل وتلف في الزعانف</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> مضادات حيوية</p>
+                        </div>
+                        <div class="border-r-4 border-orange-500 pr-4">
+                            <h5 class="font-bold text-orange-700 mb-2">مرض العمود الفقري</h5>
+                            <p class="text-gray-600 mb-2">انحناء في العمود الفقري</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> تحسين البيئة</p>
+                        </div>
+                        <div class="border-r-4 border-yellow-500 pr-4">
+                            <h5 class="font-bold text-yellow-700 mb-2">التهاب العين</h5>
+                            <p class="text-gray-600 mb-2">تورم واحمرار في العين</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> قطرات عينية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أمراض طفيلية -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-blue-800 mb-6 flex items-center">
+                        <i class="fas fa-bug text-blue-600 mr-3"></i>
+                        الأمراض الطفيلية
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="border-r-4 border-green-500 pr-4">
+                            <h5 class="font-bold text-green-700 mb-2">الطفيليات الخارجية</h5>
+                            <p class="text-gray-600 mb-2">طفيليات على الجلد والخياشيم</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> حمامات ملحية</p>
+                        </div>
+                        <div class="border-r-4 border-purple-500 pr-4">
+                            <h5 class="font-bold text-purple-700 mb-2">الطفيليات الداخلية</h5>
+                            <p class="text-gray-600 mb-2">طفيليات في الجهاز الهضمي</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> أدوية طفيلية</p>
+                        </div>
+                        <div class="border-r-4 border-blue-500 pr-4">
+                            <h5 class="font-bold text-blue-700 mb-2">الفطريات</h5>
+                            <p class="text-gray-600 mb-2">نمو فطري على الجلد</p>
+                            <p class="text-sm text-blue-600"><strong>العلاج:</strong> مضادات فطرية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الوقاية -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">طرق الوقاية من الأمراض</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">تعرف على أفضل الطرق للوقاية من أمراض الأسماك</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6">
+                    <h4 class="text-xl font-bold text-green-800 mb-4 flex items-center">
+                        <i class="fas fa-shield-alt text-green-600 mr-3"></i>
+                        الوقاية الأولية
+                    </h4>
+                    <div class="space-y-3 text-gray-700">
+                        <div class="border-r-4 border-green-500 pr-3">
+                            <h5 class="font-bold text-green-700">الحجر الصحي</h5>
+                            <p class="text-sm">عزل الأسماك الجديدة لمدة أسبوعين</p>
+                        </div>
+                        <div class="border-r-4 border-blue-500 pr-3">
+                            <h5 class="font-bold text-blue-700">النظافة</h5>
+                            <p class="text-sm">تنظيف دوري للحوض والمعدات</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6">
+                    <h4 class="text-xl font-bold text-blue-800 mb-4 flex items-center">
+                        <i class="fas fa-stethoscope text-blue-600 mr-3"></i>
+                        الرعاية الصحية
+                    </h4>
+                    <div class="space-y-3 text-gray-700">
+                        <div class="border-r-4 border-blue-500 pr-3">
+                            <h5 class="font-bold text-blue-700">الفحص الدوري</h5>
+                            <p class="text-sm">فحص يومي للسلوك والمظهر</p>
+                        </div>
+                        <div class="border-r-4 border-purple-500 pr-3">
+                            <h5 class="font-bold text-purple-700">التغذية المتوازنة</h5>
+                            <p class="text-sm">تغذية سليمة لتعزيز المناعة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم العودة للرئيسية -->
+    <section class="py-16 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl md:text-4xl font-bold mb-6">هل تريد استشارة بيطرية لأسماكك؟</h3>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">فريقنا الطبي المتخصص في الأسماك جاهز لرعاية أسماكك بأفضل الخدمات البيطرية</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#تواصل" class="bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-calendar-check mr-2"></i>احجز موعد الآن
+                </a>
+                <a href="index.html" class="border-2 border-white hover:bg-white hover:text-blue-700 font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-home mr-2"></i>العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-green-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-paw text-green-900"></i>
+                </div>
+                <span class="text-xl font-bold">العيادة البيطرية</span>
+            </div>
+            <p class="text-sm text-gray-300 mb-4">رعاية طبية متكاملة لحيواناتك الأليفة</p>
+            <div class="border-t border-green-800 pt-4">
+                <p class="text-gray-400">Designed by Mohammed Naeem</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // دعم اللغتين
+    const translations = {
+        ar: {
+            fishTitle: 'تربية الأسماك',
+            fishDesc: 'رعاية متخصصة للأسماك - من التربية السليمة إلى الوقاية من الأمراض. نضمن لأسماكك حياة صحية وسعيدة',
+            breedingTitle: 'تربية الأسماك الأساسية',
+            breedingSubtitle: 'أساسيات تربية الأسماك لضمان صحتها وسعادتها',
+            diseasesTitle: 'الأمراض الشائعة والوقاية'
+        },
+        en: {
+            fishTitle: 'Fish Breeding',
+            fishDesc: 'Specialized fish care - from proper breeding to disease prevention. We ensure your fish have a healthy and happy life',
+            breedingTitle: 'Basic Fish Breeding',
+            breedingSubtitle: 'Fundamentals of fish breeding to ensure their health and happiness',
+            diseasesTitle: 'Common Diseases and Prevention'
+        }
+    };
+    
+    let currentLang = 'ar';
+    
+    document.getElementById('lang-toggle').onclick = function() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        this.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+        document.documentElement.lang = currentLang;
+        document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        
+        // تطبيق الترجمات
+        document.getElementById('fish-title').textContent = translations[currentLang].fishTitle;
+        document.getElementById('fish-desc').textContent = translations[currentLang].fishDesc;
+        document.getElementById('breeding-title').textContent = translations[currentLang].breedingTitle;
+        document.getElementById('breeding-subtitle').textContent = translations[currentLang].breedingSubtitle;
+        document.getElementById('diseases-title').textContent = translations[currentLang].diseasesTitle;
+    };
+    
+    // الوضع الليلي والفاتح
+    const themeToggle = document.getElementById('theme-toggle');
+    function setTheme(mode) {
+        if (mode === 'dark') {
+            document.body.classList.add('dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.body.classList.remove('dark');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            localStorage.setItem('theme', 'light');
+        }
+    }
+    
+    themeToggle.onclick = function() {
+        setTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+    };
+    
+    if (localStorage.getItem('theme') === 'dark') setTheme('dark');
+    
+    // أنيميشن عند التمرير
+    document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر للأنيميشن
+        document.querySelectorAll('.slide-in-left, .slide-in-right').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+    });
+    </script>
+</body>
+</html>
+
+
+

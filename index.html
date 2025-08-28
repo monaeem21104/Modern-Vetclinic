@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title data-key="pageTitle">العيادة البيطرية الحديثة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-gray-50">
+    <!-- شريط التنقل -->
+    <nav class="bg-green-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-paw text-green-700 text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold" data-key="siteName">العيادة البيطرية</h1>
+            </div>
+            <div class="hidden md:flex space-x-6 space-x-reverse">
+                <a href="#الرئيسية" id="nav-home" data-key="navHome" class="hover:text-yellow-300 transition duration-300">الرئيسية</a>
+                <a href="#الخدمات" id="nav-services" data-key="navServices" class="hover:text-yellow-300 transition duration-300">الخدمات</a>
+                <a href="#المعلومات" id="nav-info" data-key="navInfo" class="hover:text-yellow-300 transition duration-300">معلومات بيطرية</a>
+                <a href="#تواصل" id="nav-contact" data-key="navContact" class="hover:text-yellow-300 transition duration-300">تواصل معنا</a>
+            </div>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <button id="lang-toggle" class="bg-yellow-400 text-green-900 font-bold px-3 py-1 rounded-full">EN</button>
+                <button id="theme-toggle" class="bg-gray-200 text-gray-800 font-bold px-3 py-1 rounded-full ml-2 focus:outline-none transition duration-300">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <button class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- قسم الهيرو -->
+    <header id="الرئيسية" class="relative overflow-hidden bg-green-600 text-white py-20">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20">
+            <div class="absolute top-20 left-20 w-32 h-32 rounded-full bg-yellow-300 animate__animated animate__pulse animate__infinite"></div>
+            <div class="absolute bottom-10 right-1/4 w-24 h-24 rounded-full bg-yellow-300 animate__animated animate__pulse animate__infinite animate__delay-1s"></div>
+            <div class="absolute top-1/3 right-20 w-16 h-16 rounded-full bg-yellow-300 animate__animated animate__pulse animate__infinite animate__delay-2s"></div>
+        </div>
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 animate__animated animate__fadeInRight">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4" data-key="heroTitle">رعاية متكاملة لحيواناتك الأليفة</h2>
+                <p class="text-xl mb-6" data-key="heroDesc">أفضل الخدمات البيطرية بأحدث التقنيات وبرعاية فريق من الأطباء المتخصصين</p>
+                <div class="flex space-x-4 space-x-reverse">
+                    <a href="#الخدمات" class="bg-yellow-400 hover:bg-yellow-500 text-green-900 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105" data-key="ctaServices">خدماتنا</a>
+                    <a href="#تواصل" class="border-2 border-white hover:bg-white hover:text-green-700 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105" data-key="ctaBook">احجز الآن</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center animate__animated animate__fadeInLeft">
+                <div class="relative">
+                    <img src="https://img.freepik.com/free-vector/veterinarian-concept-illustration_114360-7993.jpg" alt="طبيب بيطري" class="w-full max-w-md rounded-lg shadow-2xl">
+                    <img src="https://img.icons8.com/plasticine/100/000000/dog.png" class="absolute -top-10 -right-10 w-20 h-20 bounce-animation" alt="">
+                    <img src="https://img.icons8.com/plasticine/100/000000/cat.png" class="absolute -bottom-10 -left-10 w-20 h-20 bounce-animation" alt="">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الخدمات -->
+    <section id="الخدمات" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate__animated animate__fadeInUp">
+                <h2 class="text-3xl md:text-4xl font-bold text-green-800 mb-4" data-key="servicesTitle">خدماتنا البيطرية</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto" data-key="servicesIntro">نقدم مجموعة متكاملة من الخدمات البيطرية لضمان صحة وسعادة حيواناتك الأليفة</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- خدمة 1 -->
+                <a href="service1.html" class="pet-card bg-white rounded-xl shadow-md overflow-hidden transition duration-500 hover:shadow-xl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="images (1).jpeg" alt="فحص طبي" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 right-4">
+                            <span class="bg-yellow-400 text-green-900 font-bold py-1 px-3 rounded-full text-sm" data-key="service1Badge">خدمة أساسية</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-2" data-key="service1Title">الفحص الطبي الشامل</h3>
+                        <p class="text-gray-600" data-key="service1Desc">فحص دقيق شامل لتشخيص الحالة الصحية للحيوان وتحديد العلاج المناسب</p>
+                        <div class="mt-4 flex items-center text-green-700">
+                            <span data-key="serviceMore">المزيد من التفاصيل</span>
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- خدمة 2 -->
+                <a href="service3.html" class="pet-card bg-white rounded-xl shadow-md overflow-hidden transition duration-500 hover:shadow-xl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="images.jpeg" alt="تطعيمات" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-2" data-key="service2Title">برامج التطعيمات</h3>
+                        <p class="text-gray-600" data-key="service2Desc">تطعيمات وقائية ضد الأمراض الشائعة وفق أحدث البرامج العالمية</p>
+                        <div class="mt-4 flex items-center text-green-700">
+                            <span data-key="serviceMore">المزيد من التفاصيل</span>
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- خدمة 3 -->
+                <a href="service2.html" class="pet-card bg-white rounded-xl shadow-md overflow-hidden transition duration-500 hover:shadow-xl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="download (1).jpeg" alt="جراحة" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 right-4">
+                            <span class="bg-red-400 text-white font-bold py-1 px-3 rounded-full text-sm" data-key="service3Badge">خدمة متخصصة</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-2" data-key="service3Title">العمليات الجراحية</h3>
+                        <p class="text-gray-600" data-key="service3Desc">عمليات جراحية دقيقة بأحدث التقنيات وتحت إشراف فريق متخصص</p>
+                        <div class="mt-4 flex items-center text-green-700">
+                            <span data-key="serviceMore">المزيد من التفاصيل</span>
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- خدمة 4 -->
+                <a href="service5.html" class="pet-card bg-white rounded-xl shadow-md overflow-hidden transition duration-500 hover:shadow-xl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://img.freepik.com/free-photo/beautiful-shot-different-dog-breeds-resting_181624-19887.jpg" alt="إقامة" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-2" data-key="service4Title">الإقامة والرعاية</h3>
+                        <p class="text-gray-600" data-key="service4Desc">خدمات إقامة فاخرة مع رعاية طبية متكاملة أثناء غيابك</p>
+                        <div class="mt-4 flex items-center text-green-700">
+                            <span data-key="serviceMore">المزيد من التفاصيل</span>
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- خدمة 5 -->
+                <a href="service4.html" class="pet-card bg-white rounded-xl shadow-md overflow-hidden transition duration-500 hover:shadow-xl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="download.jpeg" alt="أسنان" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-2" data-key="service5Title">عناية بالأسنان</h3>
+                        <p class="text-gray-600" data-key="service5Desc">تنظيف وعلاج مشاكل الأسنان واللثة للحفاظ على صحة الفم</p>
+                        <div class="mt-4 flex items-center text-green-700">
+                            <span data-key="serviceMore">المزيد من التفاصيل</span>
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- خدمة 6 -->
+                <a href="service6.html" class="pet-card bg-white rounded-xl shadow-md overflow-hidden transition duration-500 hover:shadow-xl">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://img.freepik.com/free-photo/beautiful-pet-portrait-small-dog_23-2149218457.jpg" alt="استشارات" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 right-4">
+                            <span class="bg-blue-400 text-white font-bold py-1 px-3 rounded-full text-sm" data-key="service6Badge">جديد</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-2" data-key="service6Title">استشارات بيطرية أونلاين</h3>
+                        <p class="text-gray-600" data-key="service6Desc">استشارات فورية مع أطباء بيطريين متخصصين عبر الإنترنت</p>
+                        <div class="mt-4 flex items-center text-green-700">
+                            <span data-key="serviceMore">المزيد من التفاصيل</span>
+                            <i class="fas fa-arrow-left mr-2"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المعلومات البيطرية -->
+    <section id="المعلومات" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-green-800 mb-4 animate__animated animate__fadeInUp" data-key="infoTitle">معلومات بيطرية</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto animate__animated animate__fadeInUp animate__delay-1s" data-key="infoIntro">تعرف على أهم النصائح والمعلومات للعناية بأنواع الحيوانات المختلفة</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <!-- حيوانات وبطاقات -->
+                <a href="pets.html" class="group">
+                    <div class="bg-white rounded-lg shadow-md p-4 text-center transition duration-300 transform group-hover:-translate-y-2 group-hover:shadow-lg">
+                        <div class="w-20 h-20 mx-auto mb-3 flex items-center justify-center bg-yellow-100 rounded-full">
+                            <i class="fas fa-dog text-yellow-600 text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-green-800" data-key="petCategory1">الحيوانات الأليفة</h3>
+                        <p class="text-sm text-gray-600 mt-1" data-key="petCategory1Desc">كلاب، قطط، طيور</p>
+                    </div>
+                </a>
+                <a href="horses.html" class="group">
+                    <div class="bg-white rounded-lg shadow-md p-4 text-center transition duration-300 transform group-hover:-translate-y-2 group-hover:shadow-lg">
+                        <div class="w-20 h-20 mx-auto mb-3 flex items-center justify-center bg-green-100 rounded-full">
+                            <i class="fas fa-horse text-green-600 text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-green-800" data-key="petCategory2">الخيول</h3>
+                        <p class="text-sm text-gray-600 mt-1" data-key="petCategory2Desc">رعاية وتغذية</p>
+                    </div>
+                </a>
+                <a href="cows.html" class="group">
+                    <div class="bg-white rounded-lg shadow-md p-4 text-center transition duration-300 transform group-hover:-translate-y-2 group-hover:shadow-lg">
+                        <div class="w-20 h-20 mx-auto mb-3 flex items-center justify-center bg-blue-100 rounded-full">
+                            <i class="fas fa-cow text-blue-600 text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-green-800" data-key="petCategory3">الأبقار</h3>
+                        <p class="text-sm text-gray-600 mt-1" data-key="petCategory3Desc">إنتاج اللحوم</p>
+                    </div>
+                </a>
+                <a href="buffaloes.html" class="group">
+                    <div class="bg-white rounded-lg shadow-md p-4 text-center transition duration-300 transform group-hover:-translate-y-2 group-hover:shadow-lg">
+                        <div class="w-20 h-20 mx-auto mb-3 flex items-center justify-center bg-purple-100 rounded-full">
+                            <i class="fas fa-shield-alt text-purple-600 text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-green-800" data-key="petCategory4">الجواميس</h3>
+                        <p class="text-sm text-gray-600 mt-1" data-key="petCategory4Desc">رعاية وإنتاج</p>
+                    </div>
+                </a>
+                <a href="dairy.html" class="group">
+                    <div class="bg-white rounded-lg shadow-md p-4 text-center transition duration-300 transform group-hover:-translate-y-2 group-hover:shadow-lg">
+                        <div class="w-20 h-20 mx-auto mb-3 flex items-center justify-center bg-pink-100 rounded-full">
+                            <i class="fas fa-wine-bottle text-pink-600 text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-green-800" data-key="petCategory5">منتجات الألبان</h3>
+                        <p class="text-sm text-gray-600 mt-1" data-key="petCategory5Desc">جودة وسلامة</p>
+                    </div>
+                </a>
+                <a href="fish.html" class="group">
+                    <div class="bg-white rounded-lg shadow-md p-4 text-center transition duration-300 transform group-hover:-translate-y-2 group-hover:shadow-lg">
+                        <div class="w-20 h-20 mx-auto mb-3 flex items-center justify-center bg-red-100 rounded-full">
+                            <i class="fas fa-fish text-red-600 text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-green-800" data-key="petCategory6">الأسماك</h3>
+                        <p class="text-sm text-gray-600 mt-1" data-key="petCategory6Desc">تربية وأمراض</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم تواصل معنا -->
+    <section id="تواصل" class="py-16 bg-green-700 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 animate__animated animate__fadeInDown" data-key="contactTitle">تواصل معنا</h2>
+                <p class="max-w-2xl mx-auto animate__animated animate__fadeInDown animate__delay-1s" data-key="contactIntro">لديك استفسار أو تريد حجز موعد؟ لا تتردد في التواصل مع فريقنا</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 shadow-lg animate__animated animate__fadeInLeft" id="contact-info">
+                    <h3 class="text-xl font-bold mb-4" data-key="contactInfoTitle">بيانات التواصل</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-yellow-300"></i>
+                            <div>
+                                <h4 class="font-bold" data-key="emailTitle">البريد الإلكتروني</h4>
+                                <p data-key="emailVal">info@vetclinic.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-clock mt-1 mr-3 text-yellow-300"></i>
+                            <div>
+                                <h4 class="font-bold" data-key="hoursTitle">ساعات العمل</h4>
+                                <p data-key="hoursVal">يومياً من 9 صباحاً حتى 9 مساءً</p>
+                                <p data-key="hoursFri">الجمعة من 2 ظهراً حتى 9 مساءً</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 shadow-lg animate__animated animate__fadeInRight w-full md:w-auto mx-auto">
+                    <h3 class="text-xl font-bold mb-4" id="contact-form-title" data-key="contactFormTitle">احجز موعدك الآن</h3>
+                    <form id="bookingForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="customerName" class="block mb-2 text-sm font-medium" data-key="labelName">الاسم بالكامل</label>
+                                <input type="text" id="customerName" name="customerName" required placeholder="الاسم" data-key="placeholderName" class="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white placeholder-white/70">
+                            </div>
+                            <div>
+                                <label for="email" class="block mb-2 text-sm font-medium" data-key="labelEmail">البريد الإلكتروني</label>
+                                <input type="email" id="email" name="email" required placeholder="البريد الإلكتروني" data-key="placeholderEmail" class="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white placeholder-white/70">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="phone" class="block mb-2 text-sm font-medium" data-key="labelPhone">رقم الهاتف</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+20 ..." data-key="placeholderPhone" class="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white placeholder-white/70">
+                            </div>
+                            <div>
+                                <label for="petType" class="block mb-2 text-sm font-medium">نوع الحيوان</label>
+                                <select id="petType" name="petType" required class="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white">
+                                    <option value="">اختر نوع الحيوان</option>
+                                    <option value="كلب">كلب</option>
+                                    <option value="قط">قط</option>
+                                    <option value="طائر">طائر</option>
+                                    <option value="حصان">حصان</option>
+                                    <option value="بقرة">بقرة</option>
+                                    <option value="جمل">جمل</option>
+                                    <option value="أخرى">أخرى</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="petName" class="block mb-2 text-sm font-medium">اسم الحيوان</label>
+                                <input type="text" id="petName" name="petName" required placeholder="اسم الحيوان" class="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white placeholder-white/70">
+                            </div>
+                            <div>
+                                <label for="service" class="block mb-2 text-sm font-medium">الخدمة المطلوبة</label>
+                                <select id="service" name="service" required class="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white">
+                                    <option value="">اختر الخدمة</option>
+                                    <option value="فحص طبي">فحص طبي</option>
+                                    <option value="تطعيم">تطعيم</option>
+                                    <option value="جراحة">جراحة</option>
+                                    <option value="عناية بالأسنان">عناية بالأسنان</option>
+                                    <option value="إقامة ورعاية">إقامة ورعاية</option>
+                                    <option value="استشارة أونلاين">استشارة أونلاين</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="date" class="block mb-2 text-sm font-medium">التاريخ</label>
+                                <input type="date" id="date" name="date" required class="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white">
+                            </div>
+                            <div>
+                                <label for="time" class="block mb-2 text-sm font-medium">الوقت</label>
+                                <select id="time" name="time" required class="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white">
+                                    <option value="">اختر الوقت</option>
+                                    <option value="09:00">09:00 صباحاً</option>
+                                    <option value="10:00">10:00 صباحاً</option>
+                                    <option value="11:00">11:00 صباحاً</option>
+                                    <option value="12:00">12:00 ظهراً</option>
+                                    <option value="14:00">02:00 ظهراً</option>
+                                    <option value="15:00">03:00 عصراً</option>
+                                    <option value="16:00">04:00 عصراً</option>
+                                    <option value="17:00">05:00 مساءً</option>
+                                    <option value="18:00">06:00 مساءً</option>
+                                    <option value="19:00">07:00 مساءً</option>
+                                    <option value="20:00">08:00 مساءً</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="notes" class="block mb-2 text-sm font-medium">ملاحظات إضافية</label>
+                            <textarea id="notes" name="notes" rows="3" placeholder="أي ملاحظات أو تفاصيل إضافية..." class="w-full px-4 py-2 bg-white/20 border border-white/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 text-white placeholder-white/70"></textarea>
+                        </div>
+                        
+                        <button type="submit" id="booking-btn" class="w-full bg-yellow-400 hover:bg-yellow-500 text-green-900 font-bold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 space-x-reverse">
+                            <i class="fas fa-calendar-check"></i>
+                            <span data-key="bookingBtn">احجز الموعد الآن</span>
+                        </button>
+                        
+                        <div id="booking-success" class="hidden mt-4 p-4 bg-green-500/20 border border-green-400 rounded-lg text-green-200 font-bold text-center" data-key="bookingSuccess">
+                            <i class="fas fa-check-circle text-2xl mb-2"></i>
+                            <p>تم الحجز بنجاح! سيتم إرسال رسالة تأكيد على بريدك الإلكتروني</p>
+                        </div>
+                        
+                        <div id="booking-error" class="hidden mt-4 p-4 bg-red-500/20 border border-red-400 rounded-lg text-red-200 font-bold text-center">
+                            <i class="fas fa-exclamation-triangle text-2xl mb-2"></i>
+                            <p id="error-message">حدث خطأ أثناء الحجز. يرجى المحاولة مرة أخرى.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-gradient-to-br from-green-900 via-green-800 to-green-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <!-- المحتوى الرئيسي -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- معلومات العيادة -->
+                <div class="text-center md:text-right">
+                    <div class="flex items-center justify-center md:justify-start mb-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-3 shadow-lg">
+                            <i class="fas fa-paw text-green-900 text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold" data-key="footerSiteName">العيادة البيطرية</span>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed" data-key="footerTagline">نحن نقدم أفضل رعاية طبية متكاملة لحيواناتك الأليفة بأحدث التقنيات وأفضل الأطباء</p>
+                </div>
+                
+                <!-- روابط سريعة -->
+                <div class="text-center">
+                    <h4 class="text-lg font-bold mb-4 text-yellow-300">روابط سريعة</h4>
+                    <div class="space-y-2">
+                        <a href="#الرئيسية" class="block text-gray-300 hover:text-yellow-300 transition duration-300">الرئيسية</a>
+                        <a href="#الخدمات" class="block text-gray-300 hover:text-yellow-300 transition duration-300">الخدمات</a>
+                        <a href="#المعلومات" class="block text-gray-300 hover:text-yellow-300 transition duration-300">معلومات بيطرية</a>
+                        <a href="#تواصل" class="block text-gray-300 hover:text-yellow-300 transition duration-300">تواصل معنا</a>
+                    </div>
+                </div>
+                
+                <!-- وسائل التواصل الاجتماعي -->
+                <div class="text-center md:text-left">
+                    <h4 class="text-lg font-bold mb-4 text-yellow-300">تابعنا</h4>
+                    <div class="flex justify-center md:justify-start space-x-3 space-x-reverse">
+                        <a href="#" class="w-12 h-12 bg-green-700 hover:bg-green-600 rounded-full flex items-center justify-center transition duration-300 shadow-lg hover:shadow-xl transform hover:scale-110" title="Facebook">
+                            <i class="fab fa-facebook-f text-lg"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-green-700 hover:bg-green-600 rounded-full flex items-center justify-center transition duration-300 shadow-lg hover:shadow-xl transform hover:scale-110" title="Twitter">
+                            <i class="fab fa-twitter text-lg"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-green-700 hover:bg-green-600 rounded-full flex items-center justify-center transition duration-300 shadow-lg hover:shadow-xl transform hover:scale-110" title="Instagram">
+                            <i class="fab fa-instagram text-lg"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-green-700 hover:bg-green-600 rounded-full flex items-center justify-center transition duration-300 shadow-lg hover:shadow-xl transform hover:scale-110" title="YouTube">
+                            <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- خط فاصل -->
+            <div class="border-t border-green-700 my-8"></div>
+            
+            <!-- حقوق النشر والمطور -->
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-gray-400 text-sm">
+                        <i class="fas fa-copyright text-yellow-400 mr-2"></i>
+                        <span data-key="copyright">© 2025 العيادة البيطرية. جميع الحقوق محفوظة.</span>
+                    </p>
+                </div>
+                
+                <div class="flex items-center justify-center md:justify-end">
+                    <div class="bg-gradient-to-r from-yellow-400 to-yellow-500 text-green-900 px-4 py-2 rounded-full font-bold shadow-lg">
+                        <i class="fas fa-code text-sm mr-2"></i>
+                        Designed by Mohammed Naeem
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <a href="#الرئيسية" class="fixed bottom-6 left-6 w-12 h-12 bg-green-700 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition duration-300" data-key="backTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // ترجمات كاملة - عدّل النصوص هنا لو حبيت
+        const translations = {
+            ar: {
+                pageTitle: "العيادة البيطرية الحديثة",
+                siteName: "العيادة البيطرية",
+                navHome: "الرئيسية",
+                navServices: "الخدمات",
+                navInfo: "معلومات بيطرية",
+                navContact: "تواصل معنا",
+                heroTitle: "رعاية متكاملة لحيواناتك الأليفة",
+                heroDesc: "أفضل الخدمات البيطرية بأحدث التقنيات وبرعاية فريق من الأطباء المتخصصين",
+                ctaServices: "خدماتنا",
+                ctaBook: "احجز الآن",
+                servicesTitle: "خدماتنا البيطرية",
+                servicesIntro: "نقدم مجموعة متكاملة من الخدمات البيطرية لضمان صحة وسعادة حيواناتك الأليفة",
+                service1Badge: "خدمة أساسية",
+                service1Title: "الفحص الطبي الشامل",
+                service1Desc: "فحص دقيق شامل لتشخيص الحالة الصحية للحيوان وتحديد العلاج المناسب",
+                service2Title: "برامج التطعيمات",
+                service2Desc: "تطعيمات وقائية ضد الأمراض الشائعة وفق أحدث البرامج العالمية",
+                service3Badge: "خدمة متخصصة",
+                service3Title: "العمليات الجراحية",
+                service3Desc: "عمليات جراحية دقيقة بأحدث التقنيات وتحت إشراف فريق متخصص",
+                service4Title: "الإقامة والرعاية",
+                service4Desc: "خدمات إقامة فاخرة مع رعاية طبية متكاملة أثناء غيابك",
+                service5Title: "عناية بالأسنان",
+                service5Desc: "تنظيف وعلاج مشاكل الأسنان واللثة للحفاظ على صحة الفم",
+                service6Badge: "جديد",
+                service6Title: "استشارات بيطرية أونلاين",
+                service6Desc: "استشارات فورية مع أطباء بيطريين متخصصين عبر الإنترنت",
+                serviceMore: "المزيد من التفاصيل",
+                infoTitle: "معلومات بيطرية",
+                infoIntro: "تعرف على أهم النصائح والمعلومات للعناية بأنواع الحيوانات المختلفة",
+                petCategory1: "الحيوانات الأليفة",
+                petCategory1Desc: "كلاب، قطط، طيور",
+                petCategory2: "الخيول",
+                petCategory2Desc: "رعاية وتغذية",
+                petCategory3: "الأبقار",
+                petCategory3Desc: "إنتاج اللحوم",
+                petCategory4: "الجواميس",
+                petCategory4Desc: "رعاية وإنتاج",
+                petCategory5: "منتجات الألبان",
+                petCategory5Desc: "جودة وسلامة",
+                petCategory6: "الأسماك",
+                petCategory6Desc: "تربية وأمراض",
+                contactTitle: "تواصل معنا",
+                contactIntro: "لديك استفسار أو تريد حجز موعد؟ لا تتردد في التواصل مع فريقنا",
+                contactInfoTitle: "بيانات التواصل",
+                addressTitle: "العنوان",
+                addressVal: "123 شارع الحيوانات، مدينة البيطرة، مصر",
+                phoneTitle: "هاتف",
+                phoneVal: "+20 123 456 7890",
+                emailTitle: "البريد الإلكتروني",
+                emailVal: "info@vetclinic.com",
+                hoursTitle: "ساعات العمل",
+                hoursVal: "يومياً من 9 صباحاً حتى 9 مساءً",
+                hoursFri: "الجمعة من 2 ظهراً حتى 9 مساءً",
+                contactFormTitle: "احجز موعدك الآن",
+                labelName: "الاسم بالكامل",
+                labelEmail: "البريد الإلكتروني",
+                labelPhone: "رقم الهاتف",
+                placeholderName: "الاسم",
+                placeholderEmail: "البريد الإلكتروني",
+                placeholderPhone: "+20 ...",
+                bookingBtn: "احجز الموعد الآن",
+                bookingSuccess: "تم الحجز بنجاح! سيتم إرسال رسالة تأكيد على بريدك الإلكتروني",
+                footerSiteName: "العيادة البيطرية",
+                footerTagline: "رعاية طبية متكاملة لحيواناتك الأليفة",
+                copyright: "© 2023 العيادة البيطرية. جميع الحقوق محفوظة.",
+                devContact: "تواصل مع المبرمج: Mohammed Naeem",
+                backTop: "عودة للأعلى"
+            },
+            en: {
+                pageTitle: "Modern Veterinary Clinic",
+                siteName: "Vet Clinic",
+                navHome: "Home",
+                navServices: "Services",
+                navInfo: "Vet Info",
+                navContact: "Contact Us",
+                heroTitle: "Comprehensive Care for Your Pets",
+                heroDesc: "The best veterinary services with the latest technologies and a specialized medical team",
+                ctaServices: "Our Services",
+                ctaBook: "Book Now",
+                servicesTitle: "Our Veterinary Services",
+                servicesIntro: "We offer a full range of veterinary services to ensure the health and happiness of your pets",
+                service1Badge: "Core Service",
+                service1Title: "Comprehensive Medical Checkup",
+                service1Desc: "Thorough examinations to diagnose the pet's health and determine appropriate treatment",
+                service2Title: "Vaccination Programs",
+                service2Desc: "Preventive vaccinations against common diseases following up-to-date schedules",
+                service3Badge: "Specialized",
+                service3Title: "Surgical Procedures",
+                service3Desc: "Precise surgical operations using the latest techniques under specialized supervision",
+                service4Title: "Boarding & Care",
+                service4Desc: "Premium boarding services with full medical care while you're away",
+                service5Title: "Dental Care",
+                service5Desc: "Cleaning and treatment of dental and gum issues to preserve oral health",
+                service6Badge: "New",
+                service6Title: "Online Veterinary Consultations",
+                service6Desc: "Instant consultations with specialized veterinarians online",
+                serviceMore: "More details",
+                infoTitle: "Veterinary Information",
+                infoIntro: "Learn the most important tips and information to care for different animals",
+                petCategory1: "Pets",
+                petCategory1Desc: "Dogs, cats, birds",
+                petCategory2: "Horses",
+                petCategory2Desc: "Care & Nutrition",
+                petCategory3: "Cattle",
+                petCategory3Desc: "Meat production",
+                petCategory4: "Buffaloes",
+                petCategory4Desc: "Care & Production",
+                petCategory5: "Dairy Products",
+                petCategory5Desc: "Quality & Safety",
+                petCategory6: "Fish",
+                petCategory6Desc: "Breeding & Diseases",
+                contactTitle: "Contact Us",
+                contactIntro: "Have a question or want to book an appointment? Feel free to contact our team",
+                contactInfoTitle: "Contact Details",
+                addressTitle: "Address",
+                addressVal: "123 Animal St., Vet City, Egypt",
+                phoneTitle: "Phone",
+                phoneVal: "+20 123 456 7890",
+                emailTitle: "Email",
+                emailVal: "info@vetclinic.com",
+                hoursTitle: "Working Hours",
+                hoursVal: "Daily from 9 AM to 9 PM",
+                hoursFri: "Friday from 2 PM to 9 PM",
+                contactFormTitle: "Book Your Appointment Now",
+                labelName: "Full Name",
+                labelEmail: "Email",
+                labelPhone: "Phone",
+                placeholderName: "Full Name",
+                placeholderEmail: "Email",
+                placeholderPhone: "+20 ...",
+                bookingBtn: "Book Your Appointment Now",
+                bookingSuccess: "Your booking has been received! A confirmation email will be sent to your email address.",
+                footerSiteName: "Vet Clinic",
+                footerTagline: "Comprehensive medical care for your pets",
+                copyright: "© 2023 Veterinary Clinic. All rights reserved.",
+                devContact: "Contact developer: Mohammed Naeem",
+                backTop: "Back to top"
+            }
+        };
+
+        // Apply translations to elements with data-key
+        let currentLang = 'ar';
+        const applyTranslations = (lang) => {
+            // update document title
+            if (translations[lang].pageTitle) document.title = translations[lang].pageTitle;
+            // set lang and dir attributes
+            document.documentElement.lang = lang;
+            document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+            // iterate all elements with data-key
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (!key) return;
+                const txt = translations[lang][key];
+                if (typeof txt === 'undefined') return; // skip missing
+                const tag = el.tagName.toLowerCase();
+
+                // If input or textarea -> update placeholder (not value)
+                if (tag === 'input' || tag === 'textarea') {
+                    el.placeholder = txt;
+                } else {
+                    // If element contains HTML icons and we only want to replace the text node,
+                    // safest simple approach: replace textContent entirely.
+                    el.textContent = txt;
+                }
+            });
+        };
+
+        // Initial apply
+        document.addEventListener('DOMContentLoaded', function() {
+            applyTranslations(currentLang);
+
+            // animations on scroll (keeps existing behaviour)
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.animate__animated');
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    if (elementPosition < windowHeight - 100) {
+                        const animationClass = element.classList[1];
+                        if (animationClass) element.classList.add(animationClass);
+                    }
+                });
+            };
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll();
+
+            // contact form submit with success message
+            document.getElementById('bookingForm').onsubmit = function(e) {
+                e.preventDefault();
+                const form = e.target;
+                
+                // Hide any existing messages
+                document.getElementById('booking-success').classList.add('hidden');
+                document.getElementById('booking-error').classList.add('hidden');
+                
+                // Disable submit button
+                document.getElementById('booking-btn').disabled = true;
+                document.getElementById('booking-btn').innerHTML = '<i class="fas fa-spinner fa-spin text-xl"></i><span class="mr-2">جاري الحجز...</span>';
+                
+                // Simulate form submission (you can replace this with actual backend call)
+                setTimeout(() => {
+                    // Show success message
+                    document.getElementById('booking-success').classList.remove('hidden');
+                    
+                    // Reset form
+                    form.reset();
+                    
+                    // Re-enable submit button
+                    document.getElementById('booking-btn').disabled = false;
+                    document.getElementById('booking-btn').innerHTML = '<i class="fas fa-calendar-check text-xl"></i><span data-key="bookingBtn">احجز الموعد الآن</span>';
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('booking-success').classList.add('hidden');
+                    }, 5000);
+                    
+                    // Scroll to success message
+                    document.getElementById('booking-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 1500);
+            };
+        });
+
+        // language toggle button
+        document.getElementById('lang-toggle').addEventListener('click', function() {
+            currentLang = (currentLang === 'ar') ? 'en' : 'ar';
+            this.textContent = (currentLang === 'ar') ? 'EN' : 'عربي';
+            applyTranslations(currentLang);
+        });
+
+        // theme toggle (light/dark)
+        const themeToggle = document.getElementById('theme-toggle');
+        function setTheme(mode) {
+            if (mode === 'dark') {
+                document.body.classList.add('dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        themeToggle.onclick = function() {
+            setTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+        };
+        if (localStorage.getItem('theme') === 'dark') setTheme('dark');
+
+    </script>
+
+    <!-- Footer -->
+    <footer class="bg-green-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-paw text-green-900"></i>
+                </div>
+                <span class="text-xl font-bold">العيادة البيطرية</span>
+            </div>
+            <p class="text-sm text-gray-300 mb-4">رعاية طبية متكاملة لحيواناتك الأليفة</p>
+            <div class="border-t border-green-800 pt-4">
+                <p class="text-gray-400">Designed by Mohammed Naeem</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

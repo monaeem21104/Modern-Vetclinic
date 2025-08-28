@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاستشارات البيطرية | العيادة البيطرية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+        body { font-family: 'Tajawal', sans-serif; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.05);} 100%{transform:scale(1);} }
+        .bounce-animation { animation: bounce 3s infinite; }
+        @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);} }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0px);} 50%{transform:translateY(-20px);} }
+        .slide-in-left { animation: slideInLeft 0.8s ease-out; }
+        @keyframes slideInLeft { from{transform:translateX(-100px);opacity:0;} to{transform:translateX(0);opacity:1;} }
+        .slide-in-right { animation: slideInRight 0.8s ease-out; }
+        @keyframes slideInRight { from{transform:translateX(100px);opacity:0;} to{transform:translateX(0);opacity:1;} }
+        .consultation-animation { animation: consultation 2s ease-in-out infinite; }
+        @keyframes consultation { 0%,100%{transform:scale(1) rotate(0deg);} 50%{transform:scale(1.1) rotate(5deg);} }
+        
+        body.dark { background: #18181b !important; color: #f3f4f6 !important; }
+        body.dark .bg-white, body.dark .bg-gray-50, body.dark .bg-gray-100 { background: #23272f !important; color: #f3f4f6 !important; }
+        body.dark .text-green-800, body.dark .text-gray-600, body.dark .text-gray-800 { color: #a7ffeb !important; }
+        body.dark .bg-green-700, body.dark .bg-green-800, body.dark .bg-green-900 { background: #064e3b !important; }
+        body.dark .bg-yellow-400, body.dark .bg-yellow-300 { background: #facc15 !important; color: #23272f !important; }
+        body.dark input, body.dark textarea { background: #23272f !important; color: #f3f4f6 !important; border-color: #333 !important; }
+        
+        /* تحسينات للموبايل */
+        @media (max-width: 768px) {
+            .mobile-stack { flex-direction: column; }
+            .mobile-full { width: 100% !important; }
+            .mobile-text-center { text-align: center; }
+            .mobile-p-4 { padding: 1rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- شريط التنقل -->
+    <nav class="bg-green-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <a href="index.html" class="flex items-center space-x-2 space-x-reverse hover:text-yellow-300 transition duration-300">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-paw text-green-700 text-2xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold animate__animated animate__fadeInRight">العيادة البيطرية</h1>
+                </a>
+            </div>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <button id="lang-toggle" class="bg-yellow-400 text-green-900 font-bold px-3 py-1 rounded-full focus:outline-none transition duration-300">EN</button>
+                <button id="theme-toggle" class="bg-gray-200 text-gray-800 font-bold px-3 py-1 rounded-full ml-2 focus:outline-none transition duration-300">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيدر الرئيسي -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-pink-600 via-pink-500 to-pink-700 text-white py-20">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20">
+            <div class="absolute top-20 left-20 w-32 h-32 rounded-full bg-yellow-300 float-animation"></div>
+            <div class="absolute bottom-10 right-1/4 w-24 h-24 rounded-full bg-yellow-300 float-animation" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/3 right-20 w-16 h-16 rounded-full bg-yellow-300 float-animation" style="animation-delay: 2s;"></div>
+        </div>
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 slide-in-left">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6" id="service-title">الاستشارات البيطرية</h2>
+                <p class="text-xl mb-8 leading-relaxed" id="service-desc">استشارات متخصصة من أطباء بيطريين خبراء لجميع استفساراتك حول صحة ورعاية حيوانك الأليف</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#الاستشارات" class="bg-yellow-400 hover:bg-yellow-500 text-pink-900 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-comments mr-2"></i>أنواع الاستشارات
+                    </a>
+                    <a href="#الأسعار" class="border-2 border-white hover:bg-white hover:text-pink-700 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-tags mr-2"></i>الأسعار
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center slide-in-right">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="استشارة بيطرية" class="w-full max-w-md rounded-2xl shadow-2xl">
+                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center consultation-animation">
+                        <i class="fas fa-comments text-pink-700 text-3xl"></i>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-20 h-20 bg-pink-400 rounded-full flex items-center justify-center pulse-animation">
+                        <i class="fas fa-star text-white text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم أنواع الاستشارات -->
+    <section id="الاستشارات" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-pink-800 mb-4 slide-in-left" id="consultations-title">أنواع الاستشارات المتوفرة</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto slide-in-right" id="consultations-subtitle">مجموعة شاملة من الاستشارات لتلبية جميع احتياجاتك</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- استشارات صحية -->
+                <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-pink-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-heartbeat text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-pink-800 mb-4 text-center">استشارات صحية</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-pink-500 mt-1 mr-3"></i>
+                            <span>تشخيص الأمراض</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-pink-500 mt-1 mr-3"></i>
+                            <span>علاج الإصابات</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-pink-500 mt-1 mr-3"></i>
+                            <span>متابعة الحالات المزمنة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-pink-500 mt-1 mr-3"></i>
+                            <span>استشارات طارئة</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- استشارات غذائية -->
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-utensils text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-green-800 mb-4 text-center">استشارات غذائية</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>برامج تغذية مخصصة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>علاج السمنة والنحافة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>نصائح للطعام المنزلي</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>علاج الحساسية الغذائية</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- استشارات سلوكية -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-brain text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-blue-800 mb-4 text-center">استشارات سلوكية</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>علاج المشاكل السلوكية</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>تدريب الحيوانات</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>علاج القلق والخوف</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>نصائح للتعامل</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم مميزات الاستشارات -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-pink-800 mb-4">مميزات الاستشارات البيطرية</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">اكتشف الفوائد العديدة للاستشارات البيطرية المتخصصة</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- الفوائد المباشرة -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-pink-800 mb-6 flex items-center">
+                        <i class="fas fa-star text-pink-600 mr-3"></i>
+                        الفوائد المباشرة
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="border-r-4 border-green-500 pr-4">
+                            <h5 class="font-bold text-green-700 mb-2">توفير الوقت والجهد</h5>
+                            <p class="text-gray-600 mb-2">استشارات سريعة وفعالة</p>
+                            <p class="text-sm text-blue-600"><strong>النتيجة:</strong> راحة كاملة</p>
+                        </div>
+                        <div class="border-r-4 border-blue-500 pr-4">
+                            <h5 class="font-bold text-blue-700 mb-2">توفير المال</h5>
+                            <p class="text-gray-600 mb-2">منع المشاكل قبل تفاقمها</p>
+                            <p class="text-sm text-blue-600"><strong>النتيجة:</strong> اقتصاد أفضل</p>
+                        </div>
+                        <div class="border-r-4 border-purple-500 pr-4">
+                            <h5 class="font-bold text-purple-700 mb-2">راحة البال</h5>
+                            <p class="text-gray-600 mb-2">طمأنة من الخبراء</p>
+                            <p class="text-sm text-blue-600"><strong>النتيجة:</strong> سلام نفسي</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الفوائد طويلة المدى -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-pink-800 mb-6 flex items-center">
+                        <i class="fas fa-chart-line text-pink-600 mr-3"></i>
+                        الفوائد طويلة المدى
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="border-r-4 border-yellow-500 pr-4">
+                            <h5 class="font-bold text-yellow-700 mb-2">صحة أفضل</h5>
+                            <p class="text-gray-600 mb-2">رعاية وقائية متقدمة</p>
+                            <p class="text-sm text-blue-600"><strong>النتيجة:</strong> حياة أطول</p>
+                        </div>
+                        <div class="border-r-4 border-red-500 pr-4">
+                            <h5 class="font-bold text-red-700 mb-2">منع الأمراض</h5>
+                            <p class="text-gray-600 mb-2">اكتشاف مبكر للمشاكل</p>
+                            <p class="text-sm text-blue-600"><strong>النتيجة:</strong> وقاية شاملة</p>
+                        </div>
+                        <div class="border-r-4 border-green-500 pr-4">
+                            <h5 class="font-bold text-green-700 mb-2">جودة حياة</h5>
+                            <p class="text-gray-600 mb-2">رعاية مثالية مستمرة</p>
+                            <p class="text-sm text-blue-600"><strong>النتيجة:</strong> سعادة دائمة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأسعار -->
+    <section id="الأسعار" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-pink-800 mb-4">أسعار الاستشارات</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">أسعار مناسبة لجميع أنواع الاستشارات مع ضمان الجودة العالية</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <h4 class="text-2xl font-bold text-pink-800 mb-4">استشارة أساسية</h4>
+                    <div class="text-4xl font-bold text-pink-600 mb-6">100 ج.م</div>
+                    <ul class="space-y-3 text-gray-700 mb-8">
+                        <li>استشارة لمدة 30 دقيقة</li>
+                        <li>فحص أساسي</li>
+                        <li>نصائح عامة</li>
+                        <li>تقرير مكتوب</li>
+                    </ul>
+                    <a href="index.html#تواصل" class="bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 w-full block">احجز الآن</a>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2 border-4 border-green-300">
+                    <div class="bg-green-600 text-white text-sm font-bold py-2 px-4 rounded-full mb-4 inline-block">الأكثر طلباً</div>
+                    <h4 class="text-2xl font-bold text-green-800 mb-4">استشارة شاملة</h4>
+                    <div class="text-4xl font-bold text-green-600 mb-6">200 ج.م</div>
+                    <ul class="space-y-3 text-gray-700 mb-8">
+                        <li>استشارة لمدة ساعة</li>
+                        <li>فحص شامل</li>
+                        <li>خطة علاج مفصلة</li>
+                        <li>متابعة لمدة أسبوع</li>
+                        <li>استشارات إضافية</li>
+                    </ul>
+                    <a href="index.html#تواصل" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 w-full block">احجز الآن</a>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <h4 class="text-2xl font-bold text-blue-800 mb-4">استشارة متقدمة</h4>
+                    <div class="text-4xl font-bold text-blue-600 mb-6">350 ج.م</div>
+                    <ul class="space-y-3 text-gray-700 mb-8">
+                        <li>استشارة لمدة ساعتين</li>
+                        <li>فحص متقدم</li>
+                        <li>فحوصات مخبرية</li>
+                        <li>متابعة لمدة شهر</li>
+                    </ul>
+                    <a href="index.html#تواصل" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 w-full block">احجز الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم العودة للرئيسية -->
+    <section class="py-16 bg-gradient-to-r from-pink-600 to-pink-700 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl md:text-4xl font-bold mb-6">هل تريد استشارة بيطرية لحيوانك الأليف؟</h3>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">فريقنا من الأطباء البيطريين الخبراء جاهز للإجابة على جميع استفساراتك</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#تواصل" class="bg-yellow-400 hover:bg-yellow-500 text-pink-900 font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-calendar-check mr-2"></i>احجز استشارة الآن
+                </a>
+                <a href="index.html" class="border-2 border-white hover:bg-white hover:text-pink-700 font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-home mr-2"></i>العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-green-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-paw text-green-900"></i>
+                </div>
+                <span class="text-xl font-bold">العيادة البيطرية</span>
+            </div>
+            <p class="text-sm text-gray-300">رعاية طبية متكاملة لحيواناتك الأليفة</p>
+            <div class="mt-6">
+                <a href="index.html" class="text-yellow-400 hover:text-yellow-300 transition duration-300">
+                    <i class="fas fa-arrow-right mr-2"></i>العودة للصفحة الرئيسية
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // دعم اللغتين
+    const translations = {
+        ar: {
+            serviceTitle: 'الاستشارات البيطرية',
+            serviceDesc: 'استشارات متخصصة من أطباء بيطريين خبراء لجميع استفساراتك حول صحة ورعاية حيوانك الأليف',
+            consultationsTitle: 'أنواع الاستشارات المتوفرة',
+            consultationsSubtitle: 'مجموعة شاملة من الاستشارات لتلبية جميع احتياجاتك'
+        },
+        en: {
+            serviceTitle: 'Veterinary Consultations',
+            serviceDesc: 'Specialized consultations from expert veterinarians for all your questions about your pet\'s health and care',
+            consultationsTitle: 'Available Consultation Types',
+            consultationsSubtitle: 'Comprehensive range of consultations to meet all your needs'
+        }
+    };
+    
+    let currentLang = 'ar';
+    
+    document.getElementById('lang-toggle').onclick = function() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        this.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+        document.documentElement.lang = currentLang;
+        document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        
+        // تطبيق الترجمات
+        document.getElementById('service-title').textContent = translations[currentLang].serviceTitle;
+        document.getElementById('service-desc').textContent = translations[currentLang].serviceDesc;
+        document.getElementById('consultations-title').textContent = translations[currentLang].consultationsTitle;
+        document.getElementById('consultations-subtitle').textContent = translations[currentLang].consultationsSubtitle;
+    };
+    
+    // الوضع الليلي والفاتح
+    const themeToggle = document.getElementById('theme-toggle');
+    function setTheme(mode) {
+        if (mode === 'dark') {
+            document.body.classList.add('dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.body.classList.remove('dark');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            localStorage.setItem('theme', 'light');
+        }
+    }
+    
+    themeToggle.onclick = function() {
+        setTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+    };
+    
+    if (localStorage.getItem('theme') === 'dark') setTheme('dark');
+    
+    // أنيميشن عند التمرير
+    document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر للأنيميشن
+        document.querySelectorAll('.slide-in-left, .slide-in-right').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+    });
+    </script>
+</body>
+</html>
+
+
+

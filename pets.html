@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحيوانات الأليفة | العيادة البيطرية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+        body { font-family: 'Tajawal', sans-serif; }
+        .pet-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.05);} 100%{transform:scale(1);} }
+        .bounce-animation { animation: bounce 3s infinite; }
+        @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);} }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0px);} 50%{transform:translateY(-20px);} }
+        .slide-in-left { animation: slideInLeft 0.8s ease-out; }
+        @keyframes slideInLeft { from{transform:translateX(-100px);opacity:0;} to{transform:translateX(0);opacity:1;} }
+        .slide-in-right { animation: slideInRight 0.8s ease-out; }
+        @keyframes slideInRight { from{transform:translateX(100px);opacity:0;} to{transform:translateX(0);opacity:1;} }
+        body.dark { background: #18181b !important; color: #f3f4f6 !important; }
+        body.dark .bg-white, body.dark .bg-gray-50, body.dark .bg-gray-100 { background: #23272f !important; color: #f3f4f6 !important; }
+        body.dark .text-green-800, body.dark .text-gray-600, body.dark .text-gray-800 { color: #a7ffeb !important; }
+        body.dark .bg-green-700, body.dark .bg-green-800, body.dark .bg-green-900 { background: #064e3b !important; }
+        body.dark .bg-yellow-400, body.dark .bg-yellow-300 { background: #facc15 !important; color: #23272f !important; }
+        body.dark input, body.dark textarea { background: #23272f !important; color: #f3f4f6 !important; border-color: #333 !important; }
+        
+        /* تحسينات للموبايل */
+        @media (max-width: 768px) {
+            .mobile-stack { flex-direction: column; }
+            .mobile-full { width: 100% !important; }
+            .mobile-text-center { text-align: center; }
+            .mobile-p-4 { padding: 1rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- شريط التنقل -->
+    <nav class="bg-green-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <a href="index.html" class="flex items-center space-x-2 space-x-reverse hover:text-yellow-300 transition duration-300">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-paw text-green-700 text-2xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold animate__animated animate__fadeInRight">العيادة البيطرية</h1>
+                </a>
+            </div>
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <button id="lang-toggle" class="bg-yellow-400 text-green-900 font-bold px-3 py-1 rounded-full focus:outline-none transition duration-300">EN</button>
+                <button id="theme-toggle" class="bg-gray-200 text-gray-800 font-bold px-3 py-1 rounded-full ml-2 focus:outline-none transition duration-300">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الهيدر الرئيسي -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-green-600 via-green-500 to-green-700 text-white py-20">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20">
+            <div class="absolute top-20 left-20 w-32 h-32 rounded-full bg-yellow-300 float-animation"></div>
+            <div class="absolute bottom-10 right-1/4 w-24 h-24 rounded-full bg-yellow-300 float-animation" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/3 right-20 w-16 h-16 rounded-full bg-yellow-300 float-animation" style="animation-delay: 2s;"></div>
+        </div>
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 slide-in-left">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6" id="pets-title">الحيوانات الأليفة</h2>
+                <p class="text-xl mb-8 leading-relaxed" id="pets-desc">كلاب، قطط، طيور - نصائح ورعاية شاملة لصحة وسعادة حيوانك الأليف. نقدم لك كل ما تحتاجه لضمان رفاهية حيوانك الأليف</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#نصائح" class="bg-yellow-400 hover:bg-yellow-500 text-green-900 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-lightbulb mr-2"></i>نصائح العناية
+                    </a>
+                    <a href="#أمراض" class="border-2 border-white hover:bg-white hover:text-green-700 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                        <i class="fas fa-stethoscope mr-2"></i>الأمراض الشائعة
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center slide-in-right">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="حيوانات أليفة" class="w-full max-w-md rounded-2xl shadow-2xl">
+                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center bounce-animation">
+                        <i class="fas fa-heart text-green-700 text-3xl"></i>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 w-20 h-20 bg-green-400 rounded-full flex items-center justify-center pulse-animation">
+                        <i class="fas fa-star text-white text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم نصائح العناية -->
+    <section id="نصائح" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-green-800 mb-4 slide-in-left" id="tips-title">نصائح ذهبية للعناية</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto slide-in-right" id="tips-subtitle">تعرف على أهم النصائح لضمان صحة وسعادة حيوانك الأليف</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- نصائح الكلاب -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-dog text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-blue-800 mb-4 text-center">نصائح للكلاب</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>توفير تغذية متوازنة ومياه نظيفة دائماً</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>ممارسة الرياضة اليومية لمدة 30-60 دقيقة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>زيارة الطبيب البيطري كل 6-12 شهر</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <span>تنظيف الأسنان والأذنين بانتظام</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- نصائح القطط -->
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-cat text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-purple-800 mb-4 text-center">نصائح للقطط</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>توفير صندوق رمل نظيف ومكان للخدش</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>تغذية عالية البروتين ومنخفضة الكربوهيدرات</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>فحص دوري للطفيليات الداخلية والخارجية</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <span>توفير بيئة آمنة داخل المنزل</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- نصائح الطيور -->
+                <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-dove text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-yellow-800 mb-4 text-center">نصائح للطيور</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-yellow-500 mt-1 mr-3"></i>
+                            <span>توفير قفص واسع مع ألعاب متنوعة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-yellow-500 mt-1 mr-3"></i>
+                            <span>تنظيف القفص والمياه يومياً</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-yellow-500 mt-1 mr-3"></i>
+                            <span>تغذية متنوعة تشمل البذور والفواكه</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-yellow-500 mt-1 mr-3"></i>
+                            <span>تجنب التعرض للتيارات الهوائية</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأمراض الشائعة -->
+    <section id="أمراض" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-green-800 mb-4" id="diseases-title">الأمراض الشائعة والوقاية</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">تعرف على أهم الأمراض وكيفية الوقاية منها</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- أمراض الكلاب -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-green-800 mb-6 flex items-center">
+                        <i class="fas fa-dog text-green-600 mr-3"></i>
+                        أمراض الكلاب الشائعة
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="border-r-4 border-red-500 pr-4">
+                            <h5 class="font-bold text-red-700 mb-2">البارفو (Parvovirus)</h5>
+                            <p class="text-gray-600 mb-2">فيروس خطير يصيب الجهاز الهضمي</p>
+                            <p class="text-sm text-green-600"><strong>الوقاية:</strong> التطعيم الدوري</p>
+                        </div>
+                        <div class="border-r-4 border-orange-500 pr-4">
+                            <h5 class="font-bold text-orange-700 mb-2">داء الكلب (Rabies)</h5>
+                            <p class="text-gray-600 mb-2">مرض قاتل ينتقل للإنسان</p>
+                            <p class="text-sm text-green-600"><strong>الوقاية:</strong> التطعيم السنوي</p>
+                        </div>
+                        <div class="border-r-4 border-yellow-500 pr-4">
+                            <h5 class="font-bold text-yellow-700 mb-2">الديدان المعوية</h5>
+                            <p class="text-gray-600 mb-2">تؤثر على النمو والصحة</p>
+                            <p class="text-sm text-green-600"><strong>الوقاية:</strong> العلاج الدوري</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أمراض القطط -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-green-800 mb-6 flex items-center">
+                        <i class="fas fa-cat text-green-600 mr-3"></i>
+                        أمراض القطط الشائعة
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="border-r-4 border-red-500 pr-4">
+                            <h5 class="font-bold text-red-700 mb-2">فيروس اللوكيميا (FeLV)</h5>
+                            <p class="text-gray-600 mb-2">يضعف جهاز المناعة</p>
+                            <p class="text-sm text-green-600"><strong>الوقاية:</strong> التطعيم والفحص</p>
+                        </div>
+                        <div class="border-r-4 border-orange-500 pr-4">
+                            <h5 class="font-bold text-orange-700 mb-2">فيروس الإيدز (FIV)</h5>
+                            <p class="text-gray-600 mb-2">يؤثر على جهاز المناعة</p>
+                            <p class="text-sm text-green-600"><strong>الوقاية:</strong> تجنب القتال</p>
+                        </div>
+                        <div class="border-r-4 border-yellow-500 pr-4">
+                            <h5 class="font-bold text-yellow-700 mb-2">أمراض الجهاز التنفسي</h5>
+                            <p class="text-gray-600 mb-2">تسبب العطس والسعال</p>
+                            <p class="text-sm text-green-600"><strong>الوقاية:</strong> التطعيم والتهوية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التغذية -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-green-800 mb-4">التغذية السليمة</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">أساس صحة حيوانك الأليف يبدأ من التغذية المتوازنة</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-apple-alt text-green-600 text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-green-800 mb-4">البروتينات</h4>
+                    <p class="text-gray-600">مصدر أساسي للطاقة وبناء العضلات. يجب أن تشكل 25-30% من الغذاء اليومي</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-bread-slice text-blue-600 text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-blue-800 mb-4">الكربوهيدرات</h4>
+                    <p class="text-gray-600">مصدر للطاقة السريعة. تشكل 30-50% من الغذاء اليومي</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-tint text-yellow-600 text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-yellow-800 mb-4">الدهون</h4>
+                    <p class="text-gray-600">مصدر للطاقة المخزنة والفيتامينات. تشكل 15-20% من الغذاء اليومي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم العودة للرئيسية -->
+    <section class="py-16 bg-gradient-to-r from-green-600 to-green-700 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl md:text-4xl font-bold mb-6">هل تريد حجز موعد لحيوانك الأليف؟</h3>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">فريقنا الطبي المتخصص جاهز لرعاية حيوانك الأليف بأفضل الخدمات البيطرية</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#تواصل" class="bg-yellow-400 hover:bg-yellow-500 text-green-900 font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-calendar-check mr-2"></i>احجز موعد الآن
+                </a>
+                <a href="index.html" class="border-2 border-white hover:bg-white hover:text-green-700 font-bold py-4 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-home mr-2"></i>العودة للرئيسية
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-green-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-paw text-green-900"></i>
+                </div>
+                <span class="text-xl font-bold">العيادة البيطرية</span>
+            </div>
+            <p class="text-sm text-gray-300 mb-4">رعاية طبية متكاملة لحيواناتك الأليفة</p>
+            <div class="border-t border-green-800 pt-4">
+                <p class="text-gray-400">Designed by Mohammed Naeem</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // دعم اللغتين
+    const translations = {
+        ar: {
+            petsTitle: 'الحيوانات الأليفة',
+            petsDesc: 'كلاب، قطط، طيور - نصائح ورعاية شاملة لصحة وسعادة حيوانك الأليف. نقدم لك كل ما تحتاجه لضمان رفاهية حيوانك الأليف',
+            tipsTitle: 'نصائح ذهبية للعناية',
+            tipsSubtitle: 'تعرف على أهم النصائح لضمان صحة وسعادة حيوانك الأليف',
+            diseasesTitle: 'الأمراض الشائعة والوقاية'
+        },
+        en: {
+            petsTitle: 'Pets',
+            petsDesc: 'Dogs, Cats, Birds - Tips and comprehensive care for your pet\'s health and happiness. We provide everything you need to ensure your pet\'s well-being',
+            tipsTitle: 'Golden Care Tips',
+            tipsSubtitle: 'Learn the most important tips to ensure your pet\'s health and happiness',
+            diseasesTitle: 'Common Diseases and Prevention'
+        }
+    };
+    
+    let currentLang = 'ar';
+    
+    document.getElementById('lang-toggle').onclick = function() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        this.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+        document.documentElement.lang = currentLang;
+        document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        
+        // تطبيق الترجمات
+        document.getElementById('pets-title').textContent = translations[currentLang].petsTitle;
+        document.getElementById('pets-desc').textContent = translations[currentLang].petsDesc;
+        document.getElementById('tips-title').textContent = translations[currentLang].tipsTitle;
+        document.getElementById('tips-subtitle').textContent = translations[currentLang].tipsSubtitle;
+        document.getElementById('diseases-title').textContent = translations[currentLang].diseasesTitle;
+    };
+    
+    // الوضع الليلي والفاتح
+    const themeToggle = document.getElementById('theme-toggle');
+    function setTheme(mode) {
+        if (mode === 'dark') {
+            document.body.classList.add('dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.body.classList.remove('dark');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            localStorage.setItem('theme', 'light');
+        }
+    }
+    
+    themeToggle.onclick = function() {
+        setTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+    };
+    
+    if (localStorage.getItem('theme') === 'dark') setTheme('dark');
+    
+    // أنيميشن عند التمرير
+    document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر للأنيميشن
+        document.querySelectorAll('.slide-in-left, .slide-in-right').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+    });
+    </script>
+</body>
+</html>
+
+
+
